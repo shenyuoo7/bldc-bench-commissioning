@@ -2,27 +2,22 @@
 
 针对试车时给定转速与反馈不一致的问题，将串口捕获帧与同一时刻的目标转速对齐，重建电流、占空比和电转速。输出偏差最大的幅度和故障时刻，供定位异常工况。
 
-**[查看核心源码 · `vesc_replay.py`](vesc_replay.py)**
+## 系统源码
 
-[test_portfolio.py](test_portfolio.py) · [demo.json](demo.json)
+系统采用 [bldc](https://github.com/vedderb/bldc/tree/8264240b82ad1b536dfaf3269bc507ac348435bc) 的源码快照，点击下列目录或文件即可查看实现。
 
-## 快速运行
+- [固件入口](main.c)
+- [电机控制](motor)
+- [通信协议](comm)
+- [板卡配置](hwconf)
 
-在本仓库根目录运行。环境要求：Python 3.11 或更高版本。
+[原工程构建与运行说明](README.upstream.md)
 
-```sh
-python vesc_replay.py demo.json
-python -B -m unittest discover -s . -v
-```
+## 本仓库扩展
 
-样例包含故障记录，诊断命令返回 1 表示检出了样例中的异常。
+**[查看核心源码 · `vesc_replay.py`](project-extensions/bldc-bench-commissioning/vesc_replay.py)**
 
-## 验证范围
+[扩展说明、输入样例及运行步骤](project-extensions/bldc-bench-commissioning/README.md)。运行其中命令前，将当前目录切换到 `project-extensions/bldc-bench-commissioning`。
 
-合成串口记录在 200 ms 处给定电转速为零，反馈仍为 300 eRPM，同帧报出故障码 3。单元测试还核对了负电流解码与损坏帧拒收。
+原工程的 GitHub Actions 配置保存在 `.github/upstream-workflows/`，可在本地查阅。
 
-[输入格式、接口说明与更多用法](IMPLEMENTATION.md)
-
-## 接口与来源
-
-接口或数据格式参考 bldc。[来源与对应版本](UPSTREAM.md)
