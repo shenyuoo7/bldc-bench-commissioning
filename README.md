@@ -18,8 +18,4 @@ python -B -m unittest discover -s . -v
 
 - [查看核心源码 · vesc_replay.py](project-extensions/bldc-bench-commissioning/vesc_replay.py)
 - [固件入口](main.c) · [电机控制](motor) · [通信协议](comm) · [板卡配置](hwconf)
-- [接口、输入格式与示例](project-extensions/bldc-bench-commissioning/IMPLEMENTATION.md)
-
-## 开源组件与许可
-
-VESC Firmware 提供电机控制固件与遥测协议。 [VESC Firmware 固定版本](https://github.com/vedderb/bldc/tree/8264240b82ad1b536dfaf3269bc507ac348435bc) · [构建文档](README.upstream.md) · [许可说明](project-extensions/bldc-bench-commissioning/UPSTREAM.md)
+- [接口、输入格式与示例](project-extensions/bldc-bench-commissioning/IMPLEMENTATION.md) · [VESC Firmware 工程文档](README.upstream.md)
